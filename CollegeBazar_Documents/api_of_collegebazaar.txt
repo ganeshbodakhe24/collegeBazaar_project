@@ -1,0 +1,705 @@
+**user/register
+cloudinary use for image uploading 
+
+http://localhost:5000/user/register
+//all backend handle properly
+{
+  "email":"bodakheganesh24@gmail.com",
+    "password":"Multi@975"
+}
+
+
+
+
+
+
+****http://localhost:5000/user/login
+{
+  "email":"bodakheganesh24@gmail.com",
+    "password":"Multi@975"
+}
+
+**will give token
+
+token = 
+Authorization :
+Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjE4LCJlbWFpbCI6ImJvZGFraGVnYW5lc2gyNEBnbWFpbC5jb20iLCJpYXQiOjE3NTQ3NjIyMzAsImV4cCI6MTc1NDc3MzAzMH0.TIZvQq7ImdJksTvG7Dak55h8yitbZJyQWnwfTGMk63o
+
+
+
+
+
+***now user/dashboard
+give token in header then will able to access this 
+return 
+{
+  "id": 18,
+  "email": "bodakheganesh24@gmail.com"
+}
+
+
+
+
+user/profile
+give token in header then will able to access this 
+{
+  "id": 18,
+  "roll_no": "21121018",
+  "full name": "Ganesh Macchindra Bodakhe",
+  "email": "bodakheganesh24@gmail.com",
+  "phone_no": "9970192672",
+  "education_type": "Science",
+  "stream": "Electronics & Telecommunication",
+  "address": "A/P kharadgaon tal shevgaon",
+  "college": "College of Engineering Pune",
+  "date": "2025-08-09T14:59:42.330Z"
+}
+
+
+
+
+*****http://localhost:5000/user/productsList?page=1
+//ORDER BY product added date desc order
+add token in header
+
+{
+  "products": [
+    {
+      "product_added_date": "2025-08-11T11:01:21.083Z",
+      "product_name": "m2",
+      "category_name": "Textbooks",
+      "price_per_piece": 120,
+      "address": "gcoearea avasari",
+      "phone_no": "34323",
+      "image_1": "img/first",
+      "quantity": "2",
+      "product_verified": false
+    }
+  ],
+  "totalCount": 2
+}
+
+
+*****http://localhost:5000/user/browseProducts?page=2 //pagination added
+//and resent data will show
+
+add token in header 
+{
+  "productList": [
+    {
+      "product_id": "5",
+      "product_added_by": "18",
+      "user_name": "Ganesh Macchindra Bodakhe",
+      "product_name": "m2",
+      "description": "this is m2 book",
+      "quantity": "2",
+      "category": "Textbooks",
+      "price_per_piece": 120,
+      "address": "gcoearea avasari",
+      "phone_no": "34323",
+      "image_1": "img/first",
+      "image_2": null,
+      "image_3": null,
+      "product_added_date": "2025-08-11T11:01:21.083Z",
+      "product_verified": false,
+      "when_verified": null,
+      "enquiry_time": null
+    }
+  ],
+  "totalCount": 2
+}
+
+
+
+******http://localhost:5000/user/searchProducts?q=m3&page=1
+token should be in header
+//broad search for product name /desc/ category 
+pagination applied
+ dec order by date
+{
+  "products": [
+    {
+      "product_id": "5",
+      "product_added_by": "18",
+      "user_name": "Ganesh Macchindra Bodakhe",
+      "product_name": "m2",
+      "description": "this is m2 book",
+      "quantity": "2",
+      "category": "Textbooks",
+      "price_per_piece": 120,
+      "address": "gcoearea avasari",
+      "phone_no": "34323",
+      "image_1": "img/first",
+      "image_2": null,
+      "image_3": null,
+      "product_added_date": "2025-08-11T11:01:21.083Z",
+      "product_verified": false,
+      "when_verified": null,
+      "enquiry_time": null
+    }
+  ],
+  "totalCount": 1
+}
+
+
+****add product 
+http://localhost:5000/user/addProduct
+auth required
+
+see in react staticprocductuploader container only 2 images upload allowed
+
+
+ output
+[Object: null prototype] {
+  product_name: 'python',
+  description: 'nice python book',
+  quantity: '1',
+  category: '2',
+  price_per_piece: '3423',
+  address: 'gcoeara',
+  phone_no: '434434',
+  enquiry_time: '2',
+  product_added_by: '18'
+}
+[
+  'https://res.cloudinary.com/dplcab4am/image/upload/v1754942161/products/yetocyhpy2bkkag0ulex.png'
+]
+connected
+[
+  'https://res.cloudinary.com/dplcab4am/image/upload/v1754942164/products/k48uqfuiz9wpjc0plxge.png'
+]
+
+
+frontend
+
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData();
+
+    // Static fields
+    formData.append("product_name", "python");
+    formData.append("description", "nice python book");
+    formData.append("quantity", "1");
+    formData.append("category", "2");
+    formData.append("price_per_piece", "3423");
+    formData.append("address", "gcoeara");
+    formData.append("phone_no", "434434");
+    formData.append("enquiry_time", "2");
+    formData.append("product_added_by", "18");
+
+
+    // Dynamic images
+    images.forEach((file) => {
+      formData.append("images", file);
+    });
+
+    try {
+      const res = await fetch("http://localhost:5000/user/addProduct",
+         {
+        method: "POST",
+        headers: {
+    Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjE4LCJlbWFpbCI6ImJvZGFraGVnYW5lc2gyNEBnbWFpbC5jb20iLCJpYXQiOjE3NTQ5Mzg0NzQsImV4cCI6MTc1NDk0OTI3NH0.GohfhyP_Egh7WFLbvK5AnJbxJm3JypQJ3_KdN5TcNiI`, // put your token here
+  },
+        body: formData,
+      });
+
+      const data = await res.json();
+      console.log("Response:", data);
+      alert("Product uploaded successfully!");
+    } catch (err) {
+      console.error("Upload failed:", err);
+      alert("Error uploading product");
+    }
+  };
+
+
+
+***http://localhost:5000/user/editProfile
+post request
+
+
+{
+  "message": "Profile updated successfully",
+  "user": {
+    "id": 20,
+    "roll_no": "1234",
+    "first_name": "Raj",
+    "middle_name": "Ram",
+    "last_name": "Bodakhe",
+    "email": "bodakheganesh34@gmail.com",
+    "phone_no": "3423",
+    "education_type": 1,
+    "stream": 1,
+    "address": "At Pst Kharadgaon",
+    "college": 1,
+    "date": "2025-08-11T11:42:12.435Z",
+    "password": "$2b$10$g4qxGE4krBUR/Cg5rZkQGOW/l47NDrdP3fkDPFf.uOvrsyfgyDaaC",
+    "who_verified": null,
+    "when_verified": null,
+    "gender": "M",
+    "year_of_study": 1
+  }
+}
+
+
+
+
+
+****http://localhost:5000/user/updateProfilePhoto
+******URL for profile update
+post request
+react code 
+
+export default function StaticProductUploader() {
+
+const [image, setImage] = useState(null);
+
+const handleImageChange = (e) => {
+  setImage(e.target.files[0]); // store only one file
+};
+
+const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  const formData = new FormData();
+  formData.append("image", image); // key name must match backend multer.single("image")
+
+  try {
+    const res = await fetch("http://localhost:5000/user/updateProfilePhoto", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIwLCJlbWFpbCI6ImJvZGFraGVnYW5lc2gzNEBnbWFpbC5jb20iLCJpYXQiOjE3NTQ5OTIzODgsImV4cCI6MTc1NTAwMzE4OH0.8J7EjVeh60ta5iZCGk0C_j0yBz5zE-2ePeXYRAQ_Y7k`,
+      },
+      body: formData,
+    });
+
+    const data = await res.json();
+    console.log("Response:", data);
+  } catch (err) {
+    console.error("Upload failed:", err);
+  }
+};
+
+return (
+  <form onSubmit={handleSubmit}>
+    <input type="file" accept="image/*" onChange={handleImageChange} />
+    <button type="submit">Upload Photo</button>
+  </form>
+);
+}
+
+products_detail_info
+
+SELECT 
+    p.product_id,
+    p.product_added_by,
+    u.full_name AS user_name,
+    p.product_name,
+    p.description,
+    p.quantity,
+    c.category,
+    p.price_per_piece,
+    p.address,
+    p.phone_no,
+    p.image_1,
+    p.image_2,
+    p.image_3,
+    p.product_added_date,
+    p.product_verified,
+    p.when_verified,
+    e."time",
+    COALESCE(enq.enquiry_count, 0::bigint) AS total_enquiries,
+    p.quantity - COALESCE(sold_cnt.sold_count, 0::bigint) AS quantity_remain
+FROM products p
+LEFT JOIN categories c 
+    ON p.category = c.category_id
+LEFT JOIN enquiry_time e 
+    ON p.enquiry_time = e.enquiry_id
+LEFT JOIN user_profiles u 
+    ON p.product_added_by = u.id
+-- count all enquiries per product
+LEFT JOIN (
+    SELECT product_id, COUNT(*) AS enquiry_count
+    FROM enquiry
+    GROUP BY product_id
+) enq 
+    ON p.product_id = enq.product_id
+-- count only sold enquiries per product
+LEFT JOIN (
+    SELECT product_id, COUNT(*) AS sold_count
+    FROM enquiry
+    WHERE sold = TRUE
+    GROUP BY product_id
+) sold_cnt 
+    ON p.product_id = sold_cnt.product_id;
+products_detail_info
+
+
+**get request **http://localhost:5000/getEnquiryTime
+[
+  {
+    "enquiry_id": 1,
+    "time": "moon"
+  },
+  {
+    "enquiry_id": 2,
+    "time": "day"
+  },
+  {
+
+
+
+**get req **http://localhost:5000/getCategory
+
+[
+  {
+    "category_id": 1,
+    "category": "Textbooks"
+  },
+  {
+    "category_id": 2,
+    "category": "Electronics"
+  },
+  {
+
+
+
+search product by user which is login 
+//only product which are verified and except user id and also having same college products can get
+
+get request  **** http://localhost:5000/user/searchProductsForBuy?q=python&page=1
+{
+  "products": [
+    {
+      "product_id": "16",
+      "product_added_by": "20",
+      "user_name": "Raj Ram Bodakhe",
+      "product_name": "Python",
+      "description": "Nice Python Book",
+      "quantity": 1,
+      "category": "Electronics",
+      "price_per_piece": 3423,
+      "address": "Gcoeara",
+      "phone_no": "434434",
+      "image_1": "https://res.cloudinary.com/dplcab4am/image/upload/v1754993222/products/cagvyw7ruxmow1ujvsh8.png",
+      "image_2": null,
+      "image_3": null,
+      "product_added_date": "2025-08-12T10:07:06.780Z",
+      "product_verified": false,
+      "when_verified": null,
+      "time": "day",
+      "total_enquiries": "0",
+      "quantity_remain": "1"
+    }
+  ],
+  "totalCount": 1
+}
+
+
+search product added by user 
+*** http://localhost:5000/user/searchProducts?q=python&page=1
+
+
+{
+  "products": [
+    {
+      "product_id": "15",
+      "product_added_by": "18",
+      "user_name": "Ganesh Macchindra Bodakhe",
+      "product_name": "python",
+      "description": "nice python book",
+      "quantity": 1,
+      "category": "Electronics",
+      "price_per_piece": 3423,
+      "address": "gcoeara",
+      "phone_no": "434434",
+      "image_1": "https://res.cloudinary.com/dplcab4am/image/upload/v1754942164/products/k48uqfuiz9wpjc0plxge.png",
+      "image_2": null,
+      "image_3": null,
+      "product_added_date": "2025-08-11T19:56:07.443Z",
+      "product_verified": false,
+      "when_verified": null,
+      "time": "day",
+      "total_enquiries": "0",
+      "quantity_remain": "1"
+    },
+    {
+      "product_id": "14",
+      "product_added_by": "18",
+      "user_name": "Ganesh Macchindra Bodakhe",
+      "product_name": "python",
+      "description": "nice python book",
+      "quantity": 1,
+      "category": "Electronics",
+      "price_per_piece": 3423,
+      "address": "gcoeara",
+      "phone_no": "434434",
+      "image_1": "https://res.cloudinary.com/dplcab4am/image/upload/v1754942161/products/yetocyhpy2bkkag0ulex.png",
+      "image_2": "https://res.cloudinary.com/dplcab4am/image/upload/v1754942164/products/k48uqfuiz9wpjc0plxge.png",
+      "image_3": "https://res.cloudinary.com/dplcab4am/image/upload/v1754942164/products/k48uqfuiz9wpjc0plxge.png",
+      "product_added_date": "2025-08-11T19:56:05.065Z",
+      "product_verified": true,
+      "when_verified": null,
+      "time": "day",
+      "total_enquiries": "0",
+      "quantity_remain": "1"
+    }
+  ],
+  "totalCount": 4
+}
+
+
+
+search for home page 
+get request
+*http://localhost:5000/fetchHomepageSearchResults?q=python&page=1
+{
+  "products": [
+    {
+      "product_id": "14",
+      "product_added_by": "18",
+      "user_name": "Ganesh Macchindra Bodakhe",
+      "product_name": "python",
+      "description": "nice python book",
+      "quantity": 1,
+      "category": "Electronics",
+      "price_per_piece": 3423,
+      "address": "gcoeara",
+      "phone_no": "434434",
+      "image_1": "https://res.cloudinary.com/dplcab4am/image/upload/v1754942161/products/yetocyhpy2bkkag0ulex.png",
+      "image_2": "https://res.cloudinary.com/dplcab4am/image/upload/v1754942164/products/k48uqfuiz9wpjc0plxge.png",
+      "image_3": "https://res.cloudinary.com/dplcab4am/image/upload/v1754942164/products/k48uqfuiz9wpjc0plxge.png",
+      "product_added_date": "2025-08-11T19:56:05.065Z",
+      "product_verified": true,
+      "when_verified": null,
+      "time": "day",
+      "total_enquiries": "0",
+      "quantity_remain": "1"
+    }
+  ],
+  "totalCount": 1
+}
+
+
+
+browseProducts
+get request 
+//user can cee products which is not sold out having same college 
+http://localhost:5000/user/browseProducts&page=1
+
+
+{
+  "products": [
+    {
+      "product_id": "12",
+      "product_added_by": "27",
+      "user_name": null,
+      "college": 5,
+      "user_college": "College of Engineering Pune",
+      "product_name": "python",
+      "description": "nice python book",
+      "quantity": 5,
+      "category": "Electronics",
+      "price_per_piece": 3423,
+      "address": "gcoeara",
+      "phone_no": "434434",
+      "image_1": "should_not",
+      "image_2": null,
+      "image_3": null,
+      "product_added_date": "2025-08-11T19:52:59.780Z",
+      "product_verified": true,
+      "when_verified": null,
+      "time": "day",
+      "total_enquiries": "0",
+      "quantity_remain": "5"
+    }
+  ],
+  "totalCount": 1
+}
+
+
+
+
+
+get request http://localhost:5000/user/productEnquiry?page=1
+product to give an enquiry access will get 
+{
+  "message": "Product Enquiry Data",
+  "enquiry": {
+    "products": [
+      {
+        "id": "36",
+        "product_id": "20",
+        "enquiry_user_id": "20",
+        "enquiry_date": "2025-08-23T18:18:16.471Z",
+        "share_details": null,
+        "sold": false,
+        "product_name": "Ganesh",
+        "product_image": "https://res.cloudinary.com/dplcab4am/image/upload/v1755282656/products/q6tvimld2w5ytjgvyond.png",
+        "user_name": "Raj Ram Bodakhe",
+        "user_mobile": "3423"
+      },
+      {
+        "id": "35",
+        "product_id": "19",
+        "enquiry_user_id": "20",
+        "enquiry_date": "2025-08-23T18:18:14.443Z",
+        "share_details": null,
+        "sold": false,
+        "product_name": "Ganesh",
+        "product_image": "https://res.cloudinary.com/dplcab4am/image/upload/v1755282650/products/e2pwwmxzg3f0kbzzkrqk.gif",
+        "user_name": "Raj Ram Bodakhe",
+        "user_mobile": "3423"
+      },
+      {
+        "id": "34",
+        "product_id": "21",
+        "enquiry_user_id": "20",
+        "enquiry_date": "2025-08-23T18:18:12.930Z",
+        "share_details": null,
+        "sold": false,
+        "product_name": "Ganesh",
+        "product_image": "https://res.cloudinary.com/dplcab4am/image/upload/v1755282687/products/x7ijoo4mswjryhmazqdx.png",
+        "user_name": "Raj Ram Bodakhe",
+        "user_mobile": "3423"
+      },
+      {
+        "id": "32",
+        "product_id": "14",
+        "enquiry_user_id": "20",
+        "enquiry_date": "2025-08-23T17:00:56.184Z",
+        "share_details": null,
+        "sold": false,
+        "product_name": "python",
+        "product_image": "https://res.cloudinary.com/dplcab4am/image/upload/v1754942161/products/yetocyhpy2bkkag0ulex.png",
+        "user_name": "Raj Ram Bodakhe",
+        "user_mobile": "3423"
+      }
+    ],
+    "totalCount": 4
+  }
+}
+
+
+//ret request 
+http://localhost:5000/user/enquiryCart?page=1
+
+
+{
+  "products": [
+    {
+      "product_name": "Ganesh",
+      "description": "Fdslfjslfjslkjfks",
+      "quantity": 1,
+      "category": "Medical Equipment",
+      "price_per_piece": 111111,
+      "quantity_remain": "1",
+      "product_added_date": "2025-08-15T18:31:38.391Z",
+      "total_enquiries": "1",
+      "image_1": "https://res.cloudinary.com/dplcab4am/image/upload/v1755282688/products/uvakd1hjxyxp9hfyli3o.png",
+      "image_2": null,
+      "image_3": null,
+      "id": "57",
+      "enquiry_user_id": "20",
+      "enquiry_date": "2025-08-24T06:47:11.840Z",
+      "share_details": true,
+      "user_name": "Ganesh Macchindra Bodakhe",
+      "user_mobile": "3223232323",
+      "user_address": "Dklfjsklfjskl",
+      "enquiry_status": "Accepted"
+    },
+    {
+      "product_name": "Laptop",
+      "description": "This Is Nice Laptop",
+      "quantity": 1,
+      "category": "Clothing",
+      "price_per_piece": 12,
+      "quantity_remain": "1",
+      "product_added_date": "2025-08-15T18:44:28.964Z",
+      "total_enquiries": "1",
+      "image_1": "https://res.cloudinary.com/dplcab4am/image/upload/v1755283458/products/zn1qsip88cwiwbcbo72f.jpg",
+      "image_2": "https://res.cloudinary.com/dplcab4am/image/upload/v1755283458/products/zn1qsip88cwiwbcbo72f.jpg",
+      "image_3": "https://res.cloudinary.com/dplcab4am/image/upload/v1755283458/products/zn1qsip88cwiwbcbo72f.jpg",
+      "id": "56",
+      "enquiry_user_id": "20",
+      "enquiry_date": "2025-08-24T06:39:17.109Z",
+      "share_details": null,
+      "user_name": null,
+      "user_mobile": null,
+      "user_address": null,
+      "enquiry_status": "Pending"
+    }
+  ],
+  "totalCount": 2
+}
+
+
+get request
+to get product which is accesped enquiries to sold them
+http://localhost:5000/user/acceptedEnquiries?page=1
+
+{
+  "message": "Accepted enquiries fetched successfully.",
+  "enquiries": {
+    "enquiries": [
+      {
+        "enquiry_id": "60",
+        "product_id": "21",
+        "enquiry_user_id": "20",
+        "sold": false,
+        "product_quantity_sold": null,
+        "sold_date": null,
+        "product_name": "Ganesh",
+        "product_image": "https://res.cloudinary.com/dplcab4am/image/upload/v1755282687/products/x7ijoo4mswjryhmazqdx.png",
+        "user_name": "Raj Ram Bodakhe",
+        "user_mobile": "3423"
+      },
+      {
+        "enquiry_id": "59",
+        "product_id": "22",
+        "enquiry_user_id": "20",
+        "sold": false,
+        "product_quantity_sold": null,
+        "sold_date": null,
+        "product_name": "Ganesh",
+        "product_image": "https://res.cloudinary.com/dplcab4am/image/upload/v1755282688/products/uvakd1hjxyxp9hfyli3o.png",
+        "user_name": "Raj Ram Bodakhe",
+        "user_mobile": "3423"
+      }
+    ],
+    "totalCount": 2
+  }
+}{
+  "message": "Accepted enquiries fetched successfully.",
+  "enquiries": {
+    "enquiries": [
+      {
+        "enquiry_id": "60",
+        "product_id": "21",
+        "enquiry_user_id": "20",
+        "sold": false,
+        "product_quantity_sold": null,
+        "sold_date": null,
+        "product_name": "Ganesh",
+        "product_image": "https://res.cloudinary.com/dplcab4am/image/upload/v1755282687/products/x7ijoo4mswjryhmazqdx.png",
+        "user_name": "Raj Ram Bodakhe",
+        "user_mobile": "3423"
+      },
+      {
+        "enquiry_id": "59",
+        "product_id": "22",
+        "enquiry_user_id": "20",
+        "sold": false,
+        "product_quantity_sold": null,
+        "sold_date": null,
+        "product_name": "Ganesh",
+        "product_image": "https://res.cloudinary.com/dplcab4am/image/upload/v1755282688/products/uvakd1hjxyxp9hfyli3o.png",
+        "user_name": "Raj Ram Bodakhe",
+        "user_mobile": "3423"
+      }
+    ],
+    "totalCount": 2
+  }
+}

@@ -1,0 +1,111 @@
+http://localhost:5000/admin/register
+
+{
+  "email": "bodakheganesh24@gmail.com",
+  "password": "Multi@975"
+}
+
+
+{
+  "message": "Admin registered successfully",
+  "admin": {
+    "admin_id": 11,
+    "email": "bodakheganesh24@gmail.com",
+    "role": "admin"
+  }
+}
+
+
+post  : http://localhost:5000/admin/login
+
+json req
+{
+  "email": "bodakheganesh24@gmail.com",
+  "password": "Multi@975"
+}
+
+resp 
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbklkIjoxMSwiZW1haWwiOiJib2Rha2hlZ2FuZXNoMjRAZ21haWwuY29tIiwicm9sZSI6InN1cGVyX2FkbWluIiwiaWF0IjoxNzU2NDc3MzA5LCJleHAiOjE3NTY0ODgxMDl9.n7sZtTbAyjIaZuJW2SahVmBjIXOIAi35_ZJvx-MLcVU"
+}
+
+
+
+GET  : http://localhost:5000/admin/profile
+
+
+req 
+{
+  "email": "bodakheganesh24@gmail.com",
+  "password": "Multi@975"
+}
+
+
+resp 
+
+{
+  "admin_id": 11,
+  "full_name": "Ganesh Macchindra Bodakhe",
+  "email": "bodakheganesh24@gmail.com",
+  "phone_no": "9356297133",
+  "aadhar_no": "881068115655",
+  "address": "A/P kharadgaon, shevgaon, A-nagar",
+  "photo": "https://res.cloudinary.com/dplcab4am/image/upload/v1754942164/products/k48uqfuiz9wpjc0plxge.png",
+  "date": "2025-08-28T17:11:26.594Z",
+  "role": "super_admin",
+
+
+
+
+GET request 
+http://localhost:5000/admin/pendingProfilesApprovals
+
+
+{
+  "pendingProfiles": [
+    {
+      "id": 29,
+      "roll_no": "21121019",
+      "full_name": "gocul mahadev patil",
+      "email": "gocul@gmail.com",
+      "phone_no": null,
+      "education_type": "Science",
+      "stream": "Electronics & Telecommunication",
+      "address": "pune",
+      "college": "Indian Institute of Technology Bombay",
+      "date": "2025-09-07T17:05:41.303Z",
+      "year_of_study": 1,
+      "profile_photo": null,
+      "when_verified": null,
+      "who_verified": null,
+      "college_id": 1,
+      "verified": null
+    }
+  ],
+  "totalCount": 1
+}
+
+
+api  post 
+http://localhost:5000/admin/verifyUserProfile
+request 
+
+{
+  "verified": "false",
+  "userId": "29"
+}
+
+return
+
+this  {
+  "message": "Profile verified successfully",
+  "user": {
+    "name": "gocul",
+    "last_name": "patil",
+    "user_id": 29,
+    "verified": false
+  }
+}
+
+
+errors in while fetching prolies when zero profiles present and also error verified and reject.
